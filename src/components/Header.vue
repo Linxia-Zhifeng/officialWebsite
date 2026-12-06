@@ -1,308 +1,185 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { setLocale } from '../locales'
-import logoImg from '../assets/logo.png'
+import { ArrowUpRight, Menu } from 'lucide-vue-next'
+import LogoMark from './LogoMark.vue'
+import { Button } from './ui/button'
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from './ui/sheet'
+import { setLocale } from '@/locales'
+import { cn } from '@/lib/utils'
 
-const route = useRoute()
 const { t, locale } = useI18n()
 
+const navItems = [
+  { href: '#top', label: 'nav.home' },
+  { href: '#services', label: 'nav.services' },
+  { href: '#capabilities', label: 'nav.capabilities' },
+  { href: '#cases', label: 'nav.cases' },
+  { href: '#about', label: 'nav.about' },
+  { href: '#contact', label: 'nav.contact' }
+] as const
+
+const scrolled = ref(false)
 const menuOpen = ref(false)
-const langMenuOpen = ref(false)
+const isZh = computed(() => locale.value === 'zh')
 
-const navItems = computed(() => [
-  { path: '/', label: t('nav.home') },
-  { path: '/services', label: t('nav.services') },
-  { path: '/capabilities', label: t('nav.capabilities') },
-  { path: '/cases', label: t('nav.cases') },
-  { path: '/about', label: t('nav.about') },
-  { path: '/contact', label: t('nav.contact') }
-])
-
-const isActive = (path: string) => route.path === path
-
-const selectLocale = (lang: 'zh' | 'en') => {
-  setLocale(lang)
-  langMenuOpen.value = false
+function onScroll() {
+  scrolled.value = window.scrollY > 12
 }
 
-const toggleLangMenu = () => {
-  langMenuOpen.value = !langMenuOpen.value
+function switchLocale(next: string) {
+  if (next === locale.value) return
+  setLocale(next)
 }
 
-const toggleMenu = () => {
-  menuOpen.value = !menuOpen.value
-}
+onMounted(() => {
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+})
 </script>
 
 <template>
-  <header class="header">
-    <div class="container header-inner">
-      <router-link to="/" class="logo">
-        <img class="logo-icon" :src="logoImg" alt="林下之风" />
-        <span class="logo-text">林下之风</span>
-      </router-link>
+  <header
+    :class="
+      cn(
+        'fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300',
+        scrolled
+          ? 'border-border bg-background/85 backdrop-blur-xl'
+          : 'border-transparent bg-transparent'
+      )
+    "
+  >
+    <div class="neo-container flex h-[var(--header-height)] items-center justify-between gap-6">
+      <a href="#top" class="group flex items-center gap-3 text-accent" aria-label="林下之风科技">
+        <LogoMark :size="30" />
+        <span class="flex flex-col leading-none">
+          <span class="text-[13px] font-semibold tracking-[0.2em] text-foreground">LINXIAFENG</span>
+          <span class="mt-1.5 font-mono text-[9px] tracking-[0.28em] text-muted-foreground">
+            林下之风科技
+          </span>
+        </span>
+      </a>
 
-      <nav class="nav" :class="{ open: menuOpen }">
-        <router-link
-          v-for="item in navItems"
-          :key="item.path"
-          :to="item.path"
-          class="nav-link"
-          :class="{ active: isActive(item.path) }"
-          @click="menuOpen = false"
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <a
+          v-for="(item, index) in navItems"
+          :key="item.href"
+          :href="item.href"
+          class="group flex items-center gap-1.5 px-3 py-2 font-mono text-[11px] tracking-[0.14em] uppercase text-muted-foreground transition-colors hover:text-foreground"
         >
-          {{ item.label }}
-        </router-link>
+          <span class="text-[9px] text-accent/40">0{{ index + 1 }}</span>
+          {{ t(item.label) }}
+        </a>
       </nav>
 
-      <div class="header-actions">
-        <div class="lang-select" @click.stop>
-          <button class="lang-btn" @click="toggleLangMenu">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-            </svg>
-            <span>{{ locale === 'zh' ? '中文' : 'EN' }}</span>
-            <svg class="arrow" :class="{ rotated: langMenuOpen }" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
+      <div class="flex items-center gap-2">
+        <div class="hidden items-center rounded-full border border-border p-0.5 sm:flex">
+          <button
+            type="button"
+            :class="
+              cn(
+                'rounded-full px-2.5 py-1 font-mono text-[10px] tracking-wider transition-colors',
+                isZh ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:text-foreground'
+              )
+            "
+            @click="switchLocale('zh')"
+          >
+            中
           </button>
-          <div v-if="langMenuOpen" class="lang-dropdown">
-            <button 
-              class="lang-option" 
-              :class="{ active: locale === 'zh' }"
-              @click="selectLocale('zh')"
-            >
-              中文
-            </button>
-            <button 
-              class="lang-option" 
-              :class="{ active: locale === 'en' }"
-              @click="selectLocale('en')"
-            >
-              English
-            </button>
-          </div>
+          <button
+            type="button"
+            :class="
+              cn(
+                'rounded-full px-2.5 py-1 font-mono text-[10px] tracking-wider transition-colors',
+                !isZh ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:text-foreground'
+              )
+            "
+            @click="switchLocale('en')"
+          >
+            EN
+          </button>
         </div>
 
-        <button class="menu-toggle" @click="toggleMenu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+        <Button as-child size="sm" class="hidden sm:inline-flex">
+          <a href="#contact">
+            {{ t('nav.consult') }}
+            <ArrowUpRight />
+          </a>
+        </Button>
+
+        <Button
+          variant="outline"
+          size="icon"
+          class="lg:hidden"
+          :aria-label="t('ui.openMenu')"
+          @click="menuOpen = true"
+        >
+          <Menu />
+        </Button>
       </div>
     </div>
+
+    <Sheet v-model:open="menuOpen">
+      <SheetContent class="lg:hidden">
+        <SheetHeader>
+          <SheetTitle class="font-mono text-xs tracking-[0.24em] uppercase">
+            {{ t('ui.menu') }}
+          </SheetTitle>
+        </SheetHeader>
+
+        <nav class="flex flex-col" aria-label="Mobile">
+          <a
+            v-for="(item, index) in navItems"
+            :key="item.href"
+            :href="item.href"
+            class="flex items-center justify-between border-b border-border py-4 text-lg text-foreground transition-colors hover:text-accent"
+            @click="menuOpen = false"
+          >
+            <span>{{ t(item.label) }}</span>
+            <span class="font-mono text-[10px] tracking-[0.2em] text-accent/50">
+              0{{ index + 1 }}
+            </span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            :class="
+              cn(
+                'rounded-full border px-4 py-1.5 font-mono text-[11px] transition-colors',
+                isZh ? 'border-accent bg-accent text-accent-foreground' : 'border-border text-muted-foreground'
+              )
+            "
+            @click="switchLocale('zh')"
+          >
+            中文
+          </button>
+          <button
+            type="button"
+            :class="
+              cn(
+                'rounded-full border px-4 py-1.5 font-mono text-[11px] transition-colors',
+                !isZh ? 'border-accent bg-accent text-accent-foreground' : 'border-border text-muted-foreground'
+              )
+            "
+            @click="switchLocale('en')"
+          >
+            English
+          </button>
+        </div>
+
+        <Button as-child class="w-full">
+          <a href="#contact" @click="menuOpen = false">
+            {{ t('nav.consult') }}
+            <ArrowUpRight />
+          </a>
+        </Button>
+      </SheetContent>
+    </Sheet>
   </header>
 </template>
-
-<style scoped>
-.header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: var(--header-height);
-  background-color: #ffffff;
-  border-bottom: 1px solid var(--color-border-light);
-  z-index: 1000;
-  transition: all var(--transition-normal);
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 100%;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-  color: var(--color-primary);
-  font-weight: var(--font-weight-semibold);
-  font-size: var(--font-size-lg);
-}
-
-.logo:hover {
-  color: var(--color-primary);
-}
-
-.logo-icon {
-  width: 48px;
-  height: 48px;
-}
-
-.logo-text {
-  white-space: nowrap;
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-xl);
-}
-
-.nav-link {
-  color: var(--color-text);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-medium);
-  position: relative;
-  padding: var(--spacing-sm) 0;
-  transition: color var(--transition-fast);
-}
-
-.nav-link:hover,
-.nav-link.active {
-  color: var(--color-primary);
-}
-
-.nav-link.active::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 24px;
-  height: 2px;
-  background-color: var(--color-secondary);
-  border-radius: 1px;
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-md);
-}
-
-.lang-select {
-  position: relative;
-}
-
-.lang-btn {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-xs);
-  padding: var(--spacing-sm) var(--spacing-md);
-  background: transparent;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  color: var(--color-text);
-  font-size: var(--font-size-sm);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
-.lang-btn:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-}
-
-.lang-btn .icon {
-  width: 16px;
-  height: 16px;
-}
-
-.lang-btn .arrow {
-  width: 12px;
-  height: 12px;
-  transition: transform var(--transition-fast);
-}
-
-.lang-btn .arrow.rotated {
-  transform: rotate(180deg);
-}
-
-.lang-dropdown {
-  position: absolute;
-  top: calc(100% + 4px);
-  right: 0;
-  background-color: #ffffff;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  min-width: 120px;
-  overflow: hidden;
-}
-
-.lang-option {
-  display: block;
-  width: 100%;
-  padding: var(--spacing-sm) var(--spacing-md);
-  background: transparent;
-  border: none;
-  color: var(--color-text);
-  font-size: var(--font-size-sm);
-  text-align: left;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
-.lang-option:hover {
-  background-color: var(--color-bg-secondary);
-  color: var(--color-primary);
-}
-
-.lang-option.active {
-  color: var(--color-primary);
-  font-weight: var(--font-weight-medium);
-}
-
-.menu-toggle {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: var(--spacing-sm);
-}
-
-.menu-toggle span {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background-color: var(--color-text);
-  transition: all var(--transition-fast);
-}
-
-@media (max-width: 1024px) {
-  .nav {
-    position: fixed;
-    top: var(--header-height);
-    left: 0;
-    right: 0;
-    background-color: #ffffff;
-    flex-direction: column;
-    padding: var(--spacing-lg);
-    gap: var(--spacing-md);
-    border-bottom: 1px solid var(--color-border);
-    transform: translateY(-100%);
-    opacity: 0;
-    pointer-events: none;
-    transition: all var(--transition-normal);
-  }
-
-  .nav.open {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .nav-link {
-    width: 100%;
-    padding: var(--spacing-md) 0;
-    border-bottom: 1px solid var(--color-border-light);
-  }
-
-  .nav-link.active::after {
-    display: none;
-  }
-
-  .menu-toggle {
-    display: flex;
-  }
-}
-</style>

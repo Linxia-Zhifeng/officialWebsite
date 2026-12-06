@@ -1,136 +1,54 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { observeReveal } from '../composables/useScrollAnimation'
+import SectionHeading from './SectionHeading.vue'
 
-const { t, tm } = useI18n()
+const { t, tm, locale } = useI18n()
 
-const serviceIcons = [
-  'M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M9 22V12h6v10',
-  'M18 20h3v-8h-3v8zM6 20H3v-8h3v8zM9 20h3V8H9v12zM15 20h3V4h-3v16z',
-  'M21 13a2.25 2.25 0 0 0-2.25-2.25H15a3 3 0 1 1-6 0H5.25A2.25 2.25 0 0 0 3 13a2.25 2.25 0 0 0 2.25 2.25h1.5a3 3 0 1 0 5.5 0h.5a3 3 0 1 0 5.5 0h.5A2.25 2.25 0 0 0 21 13z',
-  'M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8 M21 3v5h-5 M12 7v5l4 2'
-]
+interface ServiceItem {
+  title: string
+  desc: string
+}
 
-const services = computed(() => tm('services.items') as any[])
-
-onMounted(() => {
-  const cards = document.querySelectorAll('.service-card')
-  cards.forEach((el, i) => {
-    const cls = i % 2 === 0 ? 'reveal-wave-l' : 'reveal-wave-r';
-    el.classList.add(cls);
-    (el as HTMLElement).style.transitionDelay = `${i * 0.13}s`
-  })
-  observeReveal(cards)
+const items = computed(() => {
+  void locale.value
+  return tm('services.items') as unknown as ServiceItem[]
 })
 </script>
 
 <template>
-  <section class="services section">
-    <div class="container">
-      <div class="section-title">
-        <h2>{{ t('services.title') }}</h2>
-        <p>{{ t('services.subtitle') }}</p>
-      </div>
-
-      <div class="services-grid">
-        <div
-          v-for="(item, index) in services"
-          :key="index"
-          class="service-card"
-        >
-          <div class="service-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path :d="serviceIcons[index]" />
-            </svg>
+  <section id="services" class="relative border-b border-border py-20 md:py-28">
+    <div class="neo-container">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <div class="lg:sticky lg:top-28">
+            <SectionHeading
+              :eyebrow="t('home.servicesEyebrow')"
+              :title="t('services.title')"
+              :description="t('services.subtitle')"
+            />
           </div>
-          <h3 class="service-title">{{ item.title }}</h3>
-          <p class="service-desc">{{ item.desc }}</p>
-          <div class="service-decoration"></div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div
+            v-for="(item, index) in items"
+            :key="item.title"
+            class="grid grid-cols-[auto_1fr] items-start gap-5 border-t border-border py-8 first:border-t-0 md:gap-8"
+            data-reveal
+          >
+            <span class="pt-1.5 font-mono text-[10px] tracking-[0.2em] text-accent/50">
+              0{{ index + 1 }}
+            </span>
+            <div class="flex flex-col gap-3">
+              <h3 class="text-xl font-semibold tracking-tight md:text-2xl">
+                {{ item.title }}
+              </h3>
+              <p class="max-w-xl text-sm leading-relaxed text-muted-foreground">{{ item.desc }}</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 </template>
-
-<style scoped>
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--spacing-xl);
-  margin-top: var(--spacing-2xl);
-}
-
-.service-card {
-  position: relative;
-  background-color: var(--color-bg-card);
-  border-radius: var(--radius-lg);
-  padding: var(--spacing-2xl);
-  transition: all var(--transition-normal);
-  border: 1px solid var(--color-border-light);
-  overflow: hidden;
-}
-
-.service-card:hover {
-  transform: skewX(-1deg);
-  border-color: var(--color-primary);
-  box-shadow: 0 14px 40px var(--color-shadow-hover);
-}
-
-.service-card:hover .service-decoration {
-  width: 100%;
-}
-
-.service-icon {
-  width: 48px;
-  height: 48px;
-  background-color: var(--color-bg-secondary);
-  border-radius: var(--radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-primary);
-  margin-bottom: var(--spacing-md);
-  transition: all var(--transition-normal);
-}
-
-.service-card:hover .service-icon {
-  background-color: var(--color-primary);
-  color: #fff;
-}
-
-.service-icon svg {
-  width: 24px;
-  height: 24px;
-}
-
-.service-title {
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-heading);
-  margin-bottom: var(--spacing-md);
-}
-
-.service-desc {
-  font-size: var(--font-size-base);
-  color: var(--color-text-secondary);
-  line-height: var(--line-height-relaxed);
-  margin: 0;
-}
-
-.service-decoration {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  height: 3px;
-  width: 0;
-  background-color: var(--color-primary);
-  transition: width var(--transition-slow);
-}
-
-@media (max-width: 768px) {
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>

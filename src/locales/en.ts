@@ -9,10 +9,71 @@ export default {
     consult: 'Free Consultation'
   },
   hero: {
+    badge: 'NEO-TECH SOFTWARE STUDIO',
+    line1: 'Engineering the',
+    line2: 'next digital system',
+    subtitle:
+      'We design and engineer stable, scalable, future-facing digital products for ambitious teams.',
+    primary: 'Start a Project',
+    secondary: 'View Client Cases',
+    status: 'SYSTEMS ONLINE · OPEN FOR PROJECTS',
+    marquee: [
+      'CUSTOM SOFTWARE',
+      'WEB & MOBILE',
+      'CLOUD NATIVE',
+      'AI READY',
+      'DESIGN SYSTEM',
+      'DEVOPS'
+    ],
+    hud: ['WIREFRAME / ICOSAHEDRON', 'PARTICLES / 460', 'MOTION / GSAP'],
     title: 'Focused on Building Practical Software',
-    subtitle: 'Custom development services that turn your requirements into stable, usable products',
+    subtitleLegacy: 'Custom development services that turn your requirements into stable, usable products',
     btn2: 'View Client Cases',
     btn3: 'Talk to Our Team'
+  },
+  home: {
+    advantagesEyebrow: 'WHY US',
+    servicesEyebrow: 'SERVICES',
+    processEyebrow: 'PROCESS',
+    casesEyebrow: 'SELECTED WORK',
+    stackEyebrow: 'CAPABILITIES',
+    aboutEyebrow: 'ABOUT',
+    contactEyebrow: 'CONTACT'
+  },
+  stats: {
+    clients: 'Clients Served',
+    team: 'Core Team',
+    years: 'Years in Industry',
+    delivery: 'On-time Delivery'
+  },
+  ui: {
+    menu: 'Menu',
+    openMenu: 'Open menu',
+    viewAll: 'View all services',
+    learnMore: 'Learn about us'
+  },
+  cta: {
+    eyebrow: 'START A PROJECT',
+    title: 'Turn your idea into a running system',
+    desc: 'Tell us your business goals. We will come back within 48 hours with an initial plan and timeline.',
+    button: 'Start the Conversation',
+    secondary: 'Explore Services'
+  },
+  stack: {
+    items: [
+      'Vue 3',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS',
+      'shadcn-vue',
+      'GSAP',
+      'Three.js',
+      'Node.js',
+      'Python',
+      'PostgreSQL',
+      'Docker',
+      'CI/CD'
+    ]
   },
   advantages: {
     title: 'Why Choose Us',

@@ -9,10 +9,71 @@ export default {
     consult: '免费需求咨询'
   },
   hero: {
+    badge: 'NEO-TECH SOFTWARE STUDIO',
+    line1: '构建面向未来的',
+    line2: '数字系统',
+    subtitle:
+      '以设计驱动、工程落地的方式，为企业构建稳定、可扩展、面向未来的数字产品。',
+    primary: '免费需求咨询',
+    secondary: '查看客户案例',
+    status: '系统在线 · 接受新项目',
+    marquee: [
+      'CUSTOM SOFTWARE',
+      'WEB & MOBILE',
+      'CLOUD NATIVE',
+      'AI READY',
+      'DESIGN SYSTEM',
+      'DEVOPS'
+    ],
+    hud: ['WIREFRAME / ICOSAHEDRON', 'PARTICLES / 460', 'MOTION / GSAP'],
     title: '专注软件开发，交付实用系统',
-    subtitle: '为企业提供定制化开发服务，把需求转化为稳定易用的软件产品',
+    subtitleLegacy: '为企业提供定制化开发服务，把需求转化为稳定易用的软件产品',
     btn2: '查看客户案例',
     btn3: '联系团队沟通'
+  },
+  home: {
+    advantagesEyebrow: 'WHY US / 核心优势',
+    servicesEyebrow: 'SERVICES / 业务服务',
+    processEyebrow: 'PROCESS / 合作流程',
+    casesEyebrow: 'SELECTED WORK / 客户案例',
+    stackEyebrow: 'CAPABILITIES / 技术能力',
+    aboutEyebrow: 'ABOUT / 关于我们',
+    contactEyebrow: 'CONTACT / 联系我们'
+  },
+  stats: {
+    clients: '服务企业',
+    team: '核心成员',
+    years: '行业深耕',
+    delivery: '按期交付'
+  },
+  ui: {
+    menu: '菜单',
+    openMenu: '打开菜单',
+    viewAll: '查看全部服务',
+    learnMore: '了解我们'
+  },
+  cta: {
+    eyebrow: 'START A PROJECT',
+    title: '把你的想法，变成可运行的系统',
+    desc: '告诉我们你的业务目标，48 小时内给出初步方案与排期建议。',
+    button: '开始沟通',
+    secondary: '查看业务服务'
+  },
+  stack: {
+    items: [
+      'Vue 3',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS',
+      'shadcn-vue',
+      'GSAP',
+      'Three.js',
+      'Node.js',
+      'Python',
+      'PostgreSQL',
+      'Docker',
+      'CI/CD'
+    ]
   },
   advantages: {
     title: '我们的优势',

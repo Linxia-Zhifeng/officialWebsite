@@ -1,11 +1,12 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath } from 'node:url'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [vue(), tailwindcss()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
@@ -25,13 +26,18 @@ export default defineConfig({
         manualChunks(id) {
           if (id.includes('node_modules')) {
             if (id.includes('vue-i18n') || id.includes('@intlify')) return 'i18n'
-            if (id.includes('vue-router')) return 'router'
+            if (id.includes('three')) return 'three'
+            if (id.includes('gsap')) return 'gsap'
+            if (id.includes('reka-ui') || id.includes('lucide-vue-next')) return 'ui'
             if (id.includes('@vue') || id.includes('/vue/')) return 'vue'
           }
           return undefined
         }
       }
     }
+  },
+  server: {
+    port: 2020
   },
   test: {
     globals: true,

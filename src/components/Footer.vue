@@ -1,169 +1,109 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import logoImg from '../assets/logo.png'
+import { Mail, MapPin, Phone } from 'lucide-vue-next'
+import LogoMark from './LogoMark.vue'
 
 const { t } = useI18n()
 
-const navLinks = [
-  { path: '/', labelKey: 'nav.home' },
-  { path: '/services', labelKey: 'nav.services' },
-  { path: '/capabilities', labelKey: 'nav.capabilities' },
-  { path: '/cases', labelKey: 'nav.cases' },
-  { path: '/about', labelKey: 'nav.about' },
-  { path: '/contact', labelKey: 'nav.contact' }
-]
+const links = [
+  { href: '#services', label: 'nav.services' },
+  { href: '#capabilities', label: 'nav.capabilities' },
+  { href: '#cases', label: 'nav.cases' },
+  { href: '#about', label: 'nav.about' },
+  { href: '#contact', label: 'nav.contact' }
+] as const
 </script>
 
 <template>
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <div class="logo">
-          <img class="logo-icon" :src="logoImg" alt="林下之风" />
-          <span>林下之风</span>
+  <footer class="relative overflow-hidden border-t border-border bg-deep">
+    <div class="neo-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
+    <div class="neo-orb -left-32 bottom-0 size-96 opacity-30" aria-hidden="true" />
+
+    <div class="neo-container relative py-16 md:py-20">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <div class="flex flex-col gap-6 lg:col-span-5">
+          <div class="flex items-center gap-3 text-accent">
+            <LogoMark :size="34" />
+            <div class="flex flex-col leading-none">
+              <span class="text-sm font-semibold tracking-[0.2em] text-foreground">LINXIAFENG</span>
+              <span class="mt-1.5 font-mono text-[9px] tracking-[0.28em] text-muted-foreground">
+                林下之风科技
+              </span>
+            </div>
+          </div>
+          <p class="max-w-sm text-sm leading-relaxed text-muted-foreground">
+            {{ t('footer.slogan') }}
+          </p>
+          <div class="flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-accent uppercase">
+            <span class="relative flex size-2">
+              <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
+              <span class="relative inline-flex size-2 rounded-full bg-accent" />
+            </span>
+            All systems operational
+          </div>
         </div>
-        <p class="slogan">{{ t('footer.slogan') }}</p>
+
+        <div class="flex flex-col gap-4 lg:col-span-3">
+          <h3 class="font-mono text-[10px] tracking-[0.24em] text-muted-foreground uppercase">
+            {{ t('footer.quickNav') }}
+          </h3>
+          <nav class="flex flex-col gap-3" aria-label="Footer">
+            <a
+              v-for="link in links"
+              :key="link.href"
+              :href="link.href"
+              class="w-fit text-sm text-foreground/70 transition-colors hover:text-accent"
+            >
+              {{ t(link.label) }}
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex flex-col gap-4 lg:col-span-4">
+          <h3 class="font-mono text-[10px] tracking-[0.24em] text-muted-foreground uppercase">
+            {{ t('footer.contactUs') }}
+          </h3>
+          <ul class="flex flex-col gap-3 text-sm text-foreground/70">
+            <li class="flex items-start gap-3">
+              <Mail class="mt-0.5 size-4 shrink-0 text-accent" />
+              <span>{{ t('contact.emailValue') }}</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <Phone class="mt-0.5 size-4 shrink-0 text-accent" />
+              <span>{{ t('contact.telValue') }}</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <MapPin class="mt-0.5 size-4 shrink-0 text-accent" />
+              <span>{{ t('contact.addressValue') }}</span>
+            </li>
+          </ul>
+        </div>
       </div>
 
-      <div class="footer-links">
-        <h4>{{ t('footer.quickNav') }}</h4>
-        <router-link
-          v-for="link in navLinks"
-          :key="link.path"
-          :to="link.path"
-          class="footer-link"
-        >
-          {{ t(link.labelKey) }}
-        </router-link>
-      </div>
+      <div class="neo-hairline my-10" />
 
-      <div class="footer-contact">
-        <h4>{{ t('footer.contactUs') }}</h4>
-        <p class="contact-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" width="16" height="16">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-            <polyline points="22,6 12,13 2,6"/>
-          </svg>
-          {{ t('contact.emailValue') }}
+      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <p class="font-mono text-[10px] tracking-[0.14em] text-muted-foreground">
+          {{ t('footer.copyright') }}
         </p>
-        <p class="contact-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" width="16" height="16">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-          </svg>
-          {{ t('contact.telValue') }}
+        <p class="font-mono text-[10px] tracking-[0.14em] text-muted-foreground/70">
+          Vue 3 · shadcn-vue · GSAP · Three.js
         </p>
-        <p class="contact-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" width="16" height="16">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-            <circle cx="12" cy="10" r="3"/>
-          </svg>
-          {{ t('contact.addressValue') }}
+        <p class="font-mono text-[10px] tracking-[0.14em] text-muted-foreground/70">
+          {{ t('footer.icp') }}
         </p>
       </div>
     </div>
 
-    <div class="footer-bottom">
-      <div class="container">
-        <p>{{ t('footer.copyright') }}</p>
-        <p>{{ t('footer.icp') }}</p>
+    <div
+      class="pointer-events-none select-none overflow-hidden border-t border-border/60 px-6 pt-6 pb-0"
+      aria-hidden="true"
+    >
+      <div
+        class="neo-container -mb-4 text-[18vw] leading-none font-semibold tracking-[-0.06em] text-foreground/[0.035] md:-mb-10"
+      >
+        LINXIAFENG
       </div>
     </div>
   </footer>
 </template>
-
-<style scoped>
-.footer {
-  background-color: var(--color-bg-secondary);
-  border-top: 1px solid var(--color-border-light);
-}
-
-.footer-inner {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  gap: var(--spacing-3xl);
-  padding: var(--spacing-3xl) var(--spacing-lg);
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-  color: var(--color-primary);
-  font-weight: var(--font-weight-semibold);
-  font-size: var(--font-size-lg);
-  margin-bottom: var(--spacing-md);
-}
-
-.logo-icon {
-  width: 44px;
-  height: 44px;
-}
-
-.slogan {
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-relaxed);
-}
-
-.footer-links,
-.footer-contact {
-  h4 {
-    color: var(--color-text-heading);
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-semibold);
-    margin-bottom: var(--spacing-md);
-  }
-}
-
-.footer-link {
-  display: block;
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
-  padding: var(--spacing-xs) 0;
-  transition: color var(--transition-fast);
-}
-
-.footer-link:hover {
-  color: var(--color-primary);
-}
-
-.contact-item {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
-  margin-bottom: var(--spacing-sm);
-}
-
-.footer-bottom {
-  border-top: 1px solid var(--color-border-light);
-  padding: var(--spacing-lg) 0;
-}
-
-.footer-bottom .container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.footer-bottom p {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-  margin: 0;
-}
-
-@media (max-width: 768px) {
-  .footer-inner {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-xl);
-    padding: var(--spacing-2xl) var(--spacing-md);
-  }
-
-  .footer-bottom .container {
-    flex-direction: column;
-    gap: var(--spacing-sm);
-    text-align: center;
-  }
-}
-</style>

@@ -1,0 +1,351 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Neo-Tech 新未来主义 · 林下之风
+ * 配色比例：70% 深色基底 / 20% 青绿品牌色 / 10% 渐变、荧光与装饰
+ */
+:root {
+  --radius: 0.75rem;
+
+  --background: #07120f;
+  --foreground: #f0fdf9;
+
+  --card: #0b1d19;
+  --card-foreground: #f0fdf9;
+
+  --popover: #0b1d19;
+  --popover-foreground: #f0fdf9;
+
+  --primary: #047857;
+  --primary-foreground: #f0fdf9;
+
+  --secondary: #0f2925;
+  --secondary-foreground: #d6f5ec;
+
+  --muted: #0d221e;
+  --muted-foreground: #8fb3aa;
+
+  --accent: #34d399;
+  --accent-foreground: #04130f;
+
+  --destructive: #b91c1c;
+  --destructive-foreground: #fef2f2;
+
+  --border: rgba(52, 211, 153, 0.14);
+  --input: rgba(52, 211, 153, 0.18);
+  --ring: #34d399;
+
+  /* Neo-Tech 专用令牌 */
+  --deep: #04100d;
+  --surface: #0b1d19;
+  --surface-2: #0f2925;
+  --brand: #047857;
+  --brand-bright: #10b981;
+  --accent-soft: #34d399;
+  --ink-inverse: #f0fdf9;
+  --glow: rgba(52, 211, 153, 0.35);
+  --line: rgba(240, 253, 249, 0.08);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  --header-height: 76px;
+  --max-width: 1240px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-deep: var(--deep);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-brand: var(--brand);
+  --color-brand-bright: var(--brand-bright);
+  --color-accent-soft: var(--accent-soft);
+  --color-ink-inverse: var(--ink-inverse);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  section[id] {
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: hidden;
+    font-feature-settings: 'ss01' 1, 'cv11' 1;
+  }
+
+  ::selection {
+    background: rgba(52, 211, 153, 0.28);
+    color: #f0fdf9;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--deep);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #123c33;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #1a5a4c;
+  }
+}
+
+@layer components {
+  .neo-container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .neo-container {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* 顶部细网格 + 径向光晕，构成 Neo-Tech 的空间感 */
+  .neo-grid {
+    background-image:
+      linear-gradient(to right, rgba(240, 253, 249, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(240, 253, 249, 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 100%);
+  }
+
+  .neo-dots {
+    background-image: radial-gradient(rgba(52, 211, 153, 0.18) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .neo-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.35), transparent);
+  }
+
+  .neo-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(70px);
+    background: radial-gradient(circle, rgba(52, 211, 153, 0.35) 0%, rgba(4, 120, 87, 0.12) 45%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .neo-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+  }
+
+  .neo-eyebrow::before {
+    content: '';
+    width: 1.5rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-soft));
+  }
+
+  .neo-title {
+    font-size: clamp(2.75rem, 7vw, 6rem);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+
+  .neo-section-title {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  .neo-italic {
+    font-style: italic;
+    letter-spacing: -0.05em;
+  }
+
+  .text-gradient-green {
+    background: linear-gradient(120deg, #f0fdf9 0%, #34d399 55%, #10b981 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .neo-panel {
+    background:
+      linear-gradient(180deg, rgba(240, 253, 249, 0.035) 0%, rgba(240, 253, 249, 0) 40%),
+      var(--card);
+    border: 1px solid var(--border);
+  }
+
+  .neo-panel-strong {
+    background: var(--surface-2);
+    border: 1px solid rgba(52, 211, 153, 0.18);
+  }
+
+  .neo-glow-border {
+    position: relative;
+  }
+
+  .neo-glow-border::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(52, 211, 153, 0.55), transparent 40%, transparent 65%, rgba(16, 185, 129, 0.4));
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .neo-terminal {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground);
+  }
+
+  .neo-hairline {
+    height: 1px;
+    width: 100%;
+    background: var(--line);
+  }
+
+  .neo-scanline {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .neo-scanline::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 30%;
+    background: linear-gradient(180deg, transparent, rgba(52, 211, 153, 0.05), transparent);
+    animation: neo-scan 9s linear infinite;
+    pointer-events: none;
+  }
+
+  .neo-marquee {
+    display: flex;
+    width: max-content;
+    animation: neo-marquee 38s linear infinite;
+  }
+
+  .neo-marquee:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes neo-scan {
+  0% {
+    transform: translateY(-120%);
+  }
+  100% {
+    transform: translateY(420%);
+  }
+}
+
+@keyframes neo-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes neo-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .neo-marquee,
+  .neo-scanline::before {
+    animation: none;
+  }
+}
